@@ -1,0 +1,57 @@
+﻿<Page x:Class="Pract12.Pages.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract12.Pages"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      DataContext="{Binding RelativeSource={RelativeSource Self}}"
+      Background="White" Height="537" Width="475"
+      Title="MainPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Height="36">
+            <Button Click="Add" Background="#FF21618C" Foreground="White" Margin="2" Width="106" Height="25" FontSize="10">Добавить</Button>
+            <Button Click="Edit" Background="#FF21618C" Foreground="White" Margin="2" Width="119" Height="25" FontSize="10">Редактировать</Button>
+            <Button Click="Delete" Background="#FF21618C" Foreground="White" Margin="2" Width="106" Height="25" FontSize="10">Удалить</Button>
+        </StackPanel>
+
+        <ListView 
+                  ItemsSource="{Binding service.Users}"
+                  SelectedItem="{Binding user}"
+                  Style="{StaticResource MaterialDesignListBox}"
+                  Background="White"
+                  BorderBrush="#FFBDC3C7"
+                  BorderThickness="1"
+                  Margin="15"
+                  FontSize="12">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="2" Padding="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel>
+                                <TextBlock Text="{Binding Login}" Style="{StaticResource MaterialDesignSubtitle1TextBlock}" />
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource MaterialDesignBody1TextBlock}" />
+                                <TextBlock Text="{Binding Email}" Style="{StaticResource MaterialDesignBody1TextBlock}" />
+                                <TextBlock Text="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Style="{StaticResource MaterialDesignBody1TextBlock}" />
+                            </StackPanel>
+
+                            
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
